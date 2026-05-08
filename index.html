@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jallil Mutalib | Portfolio</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI,sans-serif;
+background:#060b14;
+color:white;
+}
+
+/* HERO */
+header{
+text-align:center;
+padding:80px 20px;
+}
+
+header img{
+width:140px;
+height:140px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #3b82f6;
+margin-bottom:15px;
+}
+
+h1{
+font-size:40px;
+background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+p{
+color:#94a3b8;
+}
+
+/* SECTIONS */
+section{
+padding:50px 20px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:#0f172a;
+padding:20px;
+border-radius:12px;
+margin-top:10px;
+border:1px solid #1e293b;
+}
+
+/* CHAT */
+#chatBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+border:none;
+font-size:24px;
+color:white;
+cursor:pointer;
+}
+
+#chatBox{
+position:fixed;
+bottom:90px;
+right:20px;
+width:320px;
+height:420px;
+background:#0f172a;
+border:1px solid #1e293b;
+border-radius:12px;
+display:none;
+flex-direction:column;
+}
+
+#header{
+padding:10px;
+background:#111827;
+text-align:center;
+font-weight:bold;
+}
+
+#messages{
+flex:1;
+padding:10px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.msg{
+padding:10px;
+border-radius:10px;
+max-width:80%;
+}
+
+.user{background:#3b82f6;align-self:flex-end;}
+.bot{background:#1e293b;align-self:flex-start;}
+
+#inputArea{
+display:flex;
+border-top:1px solid #1e293b;
+}
+
+#input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+background:#111827;
+color:white;
+}
+
+button.send{
+background:#8b5cf6;
+border:none;
+color:white;
+padding:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header>
+<img src="jallil.jpg" alt="Jallil">
+<h1>Jallil Mutalib</h1>
+<p>Virtual Assistant • AI Automation • Graphic Design • Video Editing</p>
+</header>
+
+<!-- ABOUT -->
+<section>
+<h2>About Me</h2>
+<div class="card">
+I am a Virtual Assistant and AI Automation enthusiast from the Philippines.
+I help businesses organize, automate, and grow.
+</div>
+</section>
+
+<!-- SERVICES -->
+<section>
+<h2>Services</h2>
+
+<div class="card">🗂 Executive Virtual Assistant</div>
+<div class="card">🤖 AI Automation</div>
+<div class="card">🎨 Graphic Design</div>
+<div class="card">🎬 Video Editing</div>
+
+</section>
+
+<!-- CONTACT -->
+<section>
+<h2>Contact</h2>
+<div class="card">
+Email: jlmutalib.ict@gmail.com<br>
+Facebook: Jallil Mutalib
+</div>
+</section>
+
+<!-- CHAT BUTTON -->
+<button id="chatBtn" onclick="toggleChat()">💬</button>
+
+<!-- CHAT BOX -->
+<div id="chatBox">
+
+<div id="header">AI Assistant</div>
+
+<div id="messages"></div>
+
+<div id="inputArea">
+<input id="input" placeholder="Ask me anything..." />
+<button class="send" onclick="send()">➤</button>
+</div>
+
+</div>
+
+<script>
+const box = document.getElementById("chatBox");
+const messages = document.getElementById("messages");
+const input = document.getElementById("input");
+
+function toggleChat(){
+box.style.display = box.style.display === "flex" ? "none" : "flex";
+
+if(messages.innerHTML === ""){
+bot("Hi! Ask me about portfolio, Facebook, or email.");
+}
+}
+
+function addMsg(text,type){
+const div = document.createElement("div");
+div.className = "msg " + type;
+div.innerText = text;
+messages.appendChild(div);
+messages.scrollTop = messages.scrollHeight;
+}
+
+function bot(text){ addMsg(text,"bot"); }
+function user(text){ addMsg(text,"user"); }
+
+/* AUTO REPLY */
+function autoReply(msg){
+msg = msg.toLowerCase();
+
+if(msg.includes("portfolio") || msg.includes("projects")){
+return "My portfolio shows my skills in Virtual Assistance, AI Automation, Graphic Design, and Video Editing.";
+}
+
+if(msg.includes("facebook") || msg.includes("fb")){
+return "Facebook: Jallil Mutalib";
+}
+
+if(msg.includes("email") || msg.includes("contact")){
+return "Email: jlmutalib.ict@gmail.com";
+}
+
+return null;
+}
+
+function send(){
+const text = input.value.trim();
+if(!text) return;
+
+user(text);
+input.value = "";
+
+const reply = autoReply(text);
+
+setTimeout(()=>{
+if(reply){
+bot(reply);
+}else{
+bot("Thanks! I will get back to you soon.");
+}
+},500);
+}
+</script>
+
+</body>
+</html>
